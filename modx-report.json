@@ -1,0 +1,820 @@
+{
+  "schema": 3,
+  "runId": "r2c78a3",
+  "request": "Migrate this html codebase to React.",
+  "repo": "/shared/octiq/.modx-uploads/u75015de17bc8/source",
+  "mode": "auto",
+  "migration": {
+    "from": "HTML / vanilla JS",
+    "to": "React 19 / TypeScript"
+  },
+  "status": "NEEDS_REVIEW",
+  "reason": "No regressions, but needs your review: [Security] Image scan (Trivy) did not run: trivy exited with 1: 2026-12-07T20:21:08Z\tFATAL\tFatal error\timage scan error: scan error: unable to initialize a scanner: unable to initialize the archive scanner: 2 errors occurred: | * unable to open /scan/image.tar as a Docker image: unable to open the file: open /scan/image.tar: no such file or directory | * unable to open /scan/image.tar as an OCI Image: stat /scan/image.tar/index.json: no such file or directory. The policy asks for it, so this run cannot be verified.",
+  "headline": "Needs review: no regressions, but 1 item needs a person before the result can be trusted.",
+  "submissions": {
+    "used": 1,
+    "max": 3
+  },
+  "validation": {
+    "steps": [
+      {
+        "name": "build",
+        "original": true,
+        "migrated": true
+      },
+      {
+        "name": "test",
+        "original": null,
+        "migrated": true
+      },
+      {
+        "name": "run",
+        "original": true,
+        "migrated": true
+      }
+    ],
+    "tests": {
+      "original": 0,
+      "same": 0,
+      "mapped": 0,
+      "unverified": 0,
+      "removed": 0,
+      "failing": 0,
+      "missing": 0,
+      "flaky": 0,
+      "migrated": 14,
+      "migratedPassed": 14
+    },
+    "scenarios": {
+      "http": {
+        "total": 0,
+        "same": 0,
+        "differ": 0,
+        "failed": 0,
+        "missing": 0,
+        "notCompared": 0
+      },
+      "command": {
+        "total": 4,
+        "same": 4,
+        "differ": 0,
+        "failed": 0,
+        "missing": 0,
+        "notCompared": 0
+      },
+      "serviceStopped": {
+        "total": 0,
+        "same": 0,
+        "differ": 0,
+        "failed": 0,
+        "missing": 0,
+        "notCompared": 0
+      },
+      "probes": {
+        "total": 0,
+        "same": 0,
+        "differ": 0,
+        "failed": 0,
+        "missing": 0,
+        "notCompared": 0
+      }
+    },
+    "scenarioRows": [
+      {
+        "id": "render",
+        "request": "NODE_PATH=\"$PWD/node_modules\" node scenarios/consent.cjs render",
+        "stopped": [],
+        "original": "exit 0 { \"title\": \"Techverito – Away Day Consent Form\", \"lang\": \"en\", \"headerTi…",
+        "migrated": "same",
+        "notCompared": [],
+        "verdict": "same"
+      },
+      {
+        "id": "validation",
+        "request": "NODE_PATH=\"$PWD/node_modules\" node scenarios/consent.cjs validation",
+        "stopped": [],
+        "original": "exit 0 { \"empty\": [ \"Please fill in your name and Employee ID.\" ], \"onlyName\": …",
+        "migrated": "same",
+        "notCompared": [],
+        "verdict": "same"
+      },
+      {
+        "id": "signature",
+        "request": "NODE_PATH=\"$PWD/node_modules\" node scenarios/consent.cjs signature",
+        "stopped": [],
+        "original": "exit 0 { \"signedBefore\": false, \"signedAfterDraw\": true, \"signedAfterClear\": fa…",
+        "migrated": "same",
+        "notCompared": [],
+        "verdict": "same"
+      },
+      {
+        "id": "submit",
+        "request": "NODE_PATH=\"$PWD/node_modules\" node scenarios/consent.cjs submit",
+        "stopped": [],
+        "original": "exit 0 { \"filename\": \"Techverito_AwayDay_Consent_Jane_Doe.pdf\", \"pdf\": { \"magic…",
+        "migrated": "same",
+        "notCompared": [],
+        "verdict": "same"
+      }
+    ],
+    "contractViolations": 0,
+    "unstable": {
+      "ignored": 0,
+      "expected": [],
+      "concerning": [],
+      "flakyTests": []
+    }
+  },
+  "dependency": {
+    "findings": [],
+    "notes": [],
+    "counts": {
+      "kept": 0,
+      "replaced": 0,
+      "dropped": 0,
+      "added": 16
+    },
+    "explained": [
+      "@fontsource/dm-sans added: Self-hosted DM Sans 5.3.1 replaces the Google Fonts CDN stylesheet, so the page loads no third-party assets.",
+      "@fontsource/dm-serif-display added: Self-hosted DM Serif Display 5.3.1 replaces the Google Fonts CDN stylesheet.",
+      "@testing-library/jest-dom added: DOM assertions used by the new component tests.",
+      "@testing-library/react added: Component testing utilities for the migrated React app.",
+      "@types/node added: Node typings for vite.config.ts.",
+      "@types/react added: React 19 typings for the TypeScript source.",
+      "@types/react-dom added: React DOM 19 typings for the TypeScript source.",
+      "@vitejs/plugin-react added: React JSX transform plugin for Vite 8.",
+      "jsdom added: Browser DOM for the component tests.",
+      "jspdf added: Bundled jsPDF 4.2.1 from npm replaces the cdnjs-hosted jsPDF 2.5.1 UMD script; the newer line fixes 12 published advisories in 2.5.1 and removes the runtime CDN dependency.",
+      "playwright-core added: Drives the committed end-to-end scenario script (scenarios/consent.cjs) against the running app.",
+      "react added: React 19.3.1 is the target UI library for the migration.",
+      "react-dom added: React 19.3.1 DOM renderer for the target UI library.",
+      "typescript added: TypeScript 5.9.3 type-checks the migrated source (the original had no type checking).",
+      "vite added: Vite 8.4.1 is the build tool for the React/TypeScript app (the original had no build step).",
+      "vitest added: Vitest 5.1.2 test runner; the original had no tests."
+    ],
+    "rows": [
+      {
+        "action": "added",
+        "from": "npm:@fontsource/dm-sans",
+        "reason": "Self-hosted DM Sans 5.3.1 replaces the Google Fonts CDN stylesheet, so the page loads no third-party assets."
+      },
+      {
+        "action": "added",
+        "from": "npm:@fontsource/dm-serif-display",
+        "reason": "Self-hosted DM Serif Display 5.3.1 replaces the Google Fonts CDN stylesheet."
+      },
+      {
+        "action": "added",
+        "from": "npm:@testing-library/jest-dom",
+        "reason": "DOM assertions used by the new component tests."
+      },
+      {
+        "action": "added",
+        "from": "npm:@testing-library/react",
+        "reason": "Component testing utilities for the migrated React app."
+      },
+      {
+        "action": "added",
+        "from": "npm:@types/node",
+        "reason": "Node typings for vite.config.ts."
+      },
+      {
+        "action": "added",
+        "from": "npm:@types/react",
+        "reason": "React 19 typings for the TypeScript source."
+      },
+      {
+        "action": "added",
+        "from": "npm:@types/react-dom",
+        "reason": "React DOM 19 typings for the TypeScript source."
+      },
+      {
+        "action": "added",
+        "from": "npm:@vitejs/plugin-react",
+        "reason": "React JSX transform plugin for Vite 8."
+      },
+      {
+        "action": "added",
+        "from": "npm:jsdom",
+        "reason": "Browser DOM for the component tests."
+      },
+      {
+        "action": "added",
+        "from": "npm:jspdf",
+        "reason": "Bundled jsPDF 4.2.1 from npm replaces the cdnjs-hosted jsPDF 2.5.1 UMD script; the newer line fixes 12 published advisories in 2.5.1 and removes the runtime CDN dependency."
+      },
+      {
+        "action": "added",
+        "from": "npm:playwright-core",
+        "reason": "Drives the committed end-to-end scenario script (scenarios/consent.cjs) against the running app."
+      },
+      {
+        "action": "added",
+        "from": "npm:react",
+        "reason": "React 19.3.1 is the target UI library for the migration."
+      },
+      {
+        "action": "added",
+        "from": "npm:react-dom",
+        "reason": "React 19.3.1 DOM renderer for the target UI library."
+      },
+      {
+        "action": "added",
+        "from": "npm:typescript",
+        "reason": "TypeScript 5.9.3 type-checks the migrated source (the original had no type checking)."
+      },
+      {
+        "action": "added",
+        "from": "npm:vite",
+        "reason": "Vite 8.4.1 is the build tool for the React/TypeScript app (the original had no build step)."
+      },
+      {
+        "action": "added",
+        "from": "npm:vitest",
+        "reason": "Vitest 5.1.2 test runner; the original had no tests."
+      }
+    ]
+  },
+  "scorecard": {
+    "rows": [
+      {
+        "dimension": "behaviour",
+        "verdict": "pass",
+        "items": [
+          "Replay",
+          "API contract"
+        ],
+        "detail": [
+          "0 tests and 4 scenarios compared"
+        ]
+      },
+      {
+        "dimension": "completeness",
+        "verdict": "pass",
+        "items": [
+          "Dependency diff",
+          "Test comparison"
+        ],
+        "detail": [
+          "No findings."
+        ]
+      },
+      {
+        "dimension": "quality",
+        "verdict": "not measured",
+        "items": [],
+        "detail": [
+          "No check for this dimension is enabled by the client policy."
+        ]
+      },
+      {
+        "dimension": "security",
+        "verdict": "review",
+        "items": [
+          "SCA (Trivy)",
+          "Secrets (gitleaks)",
+          "Dockerfile (hadolint)",
+          "Image scan (Trivy)",
+          "SBOM (Trivy)"
+        ],
+        "detail": [
+          "Image scan (Trivy) did not run: trivy exited with 1: 2026-12-07T20:21:08Z\tFATAL\tFatal error\timage scan error: scan error: unable to initialize a scanner: unable to initialize the archive scanner: 2 errors occurred: | * unable to open /scan/image.tar as a Docker image: unable to open the file: open /scan/image.tar: no such file or directory | * unable to open /scan/image.tar as an OCI Image: stat /scan/image.tar/index.json: no such file or directory. The policy asks for it, so this run cannot be verified."
+        ]
+      },
+      {
+        "dimension": "policy",
+        "verdict": "pass",
+        "items": [
+          "Base images",
+          "Licenses (Trivy)"
+        ],
+        "detail": [
+          "No findings."
+        ]
+      },
+      {
+        "dimension": "performance",
+        "verdict": "not measured",
+        "items": [
+          "Performance comparison"
+        ],
+        "detail": [
+          "Not measured yet; this run makes no performance claim."
+        ]
+      }
+    ],
+    "verdict": "review"
+  },
+  "sbom": "/data/home/.modx/artifacts/r2c78a3/sbom-d68d493009a6.txt",
+  "baselineSummary": "Built; app ready; 4 scenarios recorded",
+  "sourceRunnable": true,
+  "coverage": {
+    "contract": null,
+    "failureScenarios": 0,
+    "commandScenarios": 4,
+    "servicesStarted": [],
+    "notExercised": [],
+    "ignored": {
+      "broad": [],
+      "scoped": []
+    },
+    "probes": 0,
+    "ignoreReasons": {},
+    "ignoreNote": null,
+    "skippedTests": [],
+    "duplicateTests": [],
+    "deployFiles": []
+  },
+  "policy": {
+    "path": null,
+    "lines": [
+      "Policy: none (MODX's default checks apply)",
+      "- Checks on: dependencyDiff, sca, secrets, licenses, dockerfile, imageScan, sbom",
+      "- Ignore-list cap: 10 entries"
+    ]
+  },
+  "template": null,
+  "contract": null,
+  "deploy": {
+    "builds": [
+      {
+        "file": "Dockerfile",
+        "ok": true
+      }
+    ],
+    "compose": [],
+    "secrets": 0
+  },
+  "failures": [],
+  "reviews": [
+    "[Security] Image scan (Trivy) did not run: trivy exited with 1: 2026-12-07T20:21:08Z\tFATAL\tFatal error\timage scan error: scan error: unable to initialize a scanner: unable to initialize the archive scanner: 2 errors occurred: | * unable to open /scan/image.tar as a Docker image: unable to open the file: open /scan/image.tar: no such file or directory | * unable to open /scan/image.tar as an OCI Image: stat /scan/image.tar/index.json: no such file or directory. The policy asks for it, so this run cannot be verified."
+  ],
+  "notes": [
+    "Licenses read: 0 distinct licenses across 0 packages."
+  ],
+  "testChanges": [],
+  "removedTests": [],
+  "why": null,
+  "result": {
+    "kind": "branch",
+    "branch": "modx/r2c78a3",
+    "repo": "/shared/octiq/.modx-uploads/u75015de17bc8/source",
+    "open": "git -C /shared/octiq/.modx-uploads/u75015de17bc8/source worktree add /shared/octiq/.modx-uploads/u75015de17bc8/source-r2c78a3 modx/r2c78a3"
+  },
+  "agentReport": "# Migration report: Techverito Away Day consent form → React\n\n## Summary\n\nThe project was one static HTML file (414 lines) with inline CSS and vanilla JavaScript: a consent letter with inline inputs, a freehand signature canvas, three ordered `alert()` validations, and client-side PDF generation with jsPDF loaded from cdnjs, plus DM Sans / DM Serif Display from Google Fonts. There was no backend, API, storage, build step, test suite or CI.\n\nThe result is a React 19 + TypeScript single-page app built with Vite, shipped as a static bundle in an unprivileged nginx container. The rendered page, the form behaviour, the validation messages and the generated PDF are unchanged; the two public CDNs are gone (jsPDF and the fonts are bundled).\n\n## Stacks before and after\n\n| | Before | After |\n|---|---|---|\n| UI | HTML + inline CSS + vanilla JS in `index.html` | React 19.3.1, TypeScript 5.9.3 |\n| Build | none (file opened/served directly) | Vite 8.4.1, `tsc -b`; Node 24.23.0 for the build |\n| PDF | jsPDF 2.5.1 UMD loaded from cdnjs at runtime | jsPDF 4.2.1 bundled from npm |\n| Fonts | Google Fonts CDN (DM Sans 300–600, DM Serif Display 400) | `@fontsource/dm-sans` 5.3.1, `@fontsource/dm-serif-display` 5.3.1 (self-hosted, latin subset) |\n| Tests | none | Vitest 5.1.2, jsdom 31.0.1, @testing-library/react 16.3.3, @testing-library/jest-dom 8.0.0 (14 tests, JUnit XML) |\n| Runtime | any static file server | `nginxinc/nginx-unprivileged:1.30.6-alpine` on port 8080, non-root user, CSP and hardening headers |\n| CI | none | none added (there was nothing to keep) |\n\n## Dependency and library changes\n\n| From | To | Reason |\n|---|---|---|\n| jsPDF 2.5.1 (`<script>` from cdnjs) | jsPDF 4.2.1 (npm, bundled) | 2.5.1 has 12 published advisories (local file inclusion, AcroForm/FreeText PDF injection, BMP/GIF decompression DoS, ReDoS, HTML injection); 4.2.1 is the first version with none. Bundling also removes the runtime dependency on a third-party CDN. |\n| Google Fonts `<link>` | `@fontsource/dm-sans` 5.3.1, `@fontsource/dm-serif-display` 5.3.1 | Same families and weights, served from the app itself: no third-party request, no cross-origin dependency, works offline and inside the container. |\n| inline `<style>` block | `src/consent.css` | Same selectors and declarations; only formatting normalised. |\n| inline `<script>` (globals, `onclick` attributes) | React components + modules | Components own the markup; drawing lives in `useSignaturePad`, validation in `lib/validation.ts`, the PDF in `lib/pdf.ts`, wording in `consentText.ts`. |\n| — | react 19.3.1, react-dom 19.3.1 | Requested target (React), current stable major. |\n| — | vite 8.4.1, @vitejs/plugin-react 6.3.1, typescript 5.9.3, @types/react 19.3.3, @types/react-dom 19.3.0, @types/node 24.10.1 | Build, JSX transform and type checking. TypeScript 5.9 rather than the new 7.x native compiler keeps the toolchain on the line the React typings are qualified for. |\n| — | vitest 5.1.2, jsdom 31.0.1, @testing-library/react 16.3.3, @testing-library/jest-dom 8.0.0 | The original had no tests; these pin the validation and PDF logic. |\n| — | playwright-core 1.65.2 (dev) | Drives the committed `scenarios/consent.cjs` end-to-end script; the same script that recorded the baseline. |\n\nNo dependency was dropped besides the two CDN `<script>`/`<link>` tags. Runtime package installs report 0 known vulnerabilities (`npm ci` output).\n\n## Architecture mapping\n\n| Original | Result |\n|---|---|\n| `index.html` markup | `src/App.tsx` + `src/components/{Header,Letter,SignaturePad,SignatureFields,SuccessMessage,Footer}.tsx`; `index.html` is now only the Vite entry |\n| inline `<style>` | `src/consent.css`; added `#root { display: contents; }` so the flex page layout is identical through React's root node, and a `.header-logo` rule replacing the inline style on the logo |\n| canvas listeners (`mousedown/mousemove/mouseup/mouseleave/touchstart/touchmove/touchend`, `preventDefault`) | `src/hooks/useSignaturePad.ts`, attached natively in an effect with `{ passive: false }` for touch; same stroke colour, width 2.5, round caps/joins, same viewport→canvas scaling |\n| `clearSig`, `isSigned` (`getImageData(...).some(v => v !== 0)`) | `clear()` / `isBlank()` from the same hook |\n| `submitForm` checks and `alert()` calls | `lib/validation.ts` (`validateConsent`) with the same three messages and the same order; `App.handleSubmit` alerts and returns |\n| `generatePDF` | `lib/pdf.ts` `createConsentPdf`, same A4 coordinates, fonts, sizes, colours, rules, signature frame, column positions, footer band; `.save()` filename unchanged |\n| `'TV' + Date.now().toString(36).toUpperCase()` | `lib/reference.ts` `createReferenceId(now = Date.now())` |\n| `valueAsDate = new Date()` | `lib/date.ts` `todayUtcDate()` (UTC calendar date, as `valueAsDate` behaved) |\n| success box `display:block`, disabled button, `scrollIntoView({behavior:'smooth'})` | conditional render + effect scrolling on submit; `disabled` is now a real prop |\n| inline base64 JPEG logo | `src/assets/techverito-logo.jpg` decoded from the original data URL and imported through Vite |\n\nAll original element ids (`fullName`, `empId`, `address`, `sigName`, `sigEmpId`, `sigDate`, `sigCanvas`, `successBox`, `refId`) and class names are preserved, which is what the recorded scenarios assert.\n\n## Decisions and rejected alternatives\n\n* **Keep `window.alert()` and the permanently disabled button.** Inline error messages would be nicer UX but change observable behaviour; the request was a framework migration, so behaviour stays. Rejected: inline error blocks, toasts, re-enabling the button after submission.\n* **Keep the letter's exact copy and CSS.** Rewriting the legal text or restyling was out of scope; the single source for wording is `src/consentText.ts`, used by both the page and the PDF, so the two cannot drift.\n* **Self-host fonts instead of keeping the Google Fonts link.** A containerised app should not fetch third-party CSS at runtime; the files are the same font families/weights. Rejected: keeping the CDN and a `font-src` exception.\n* **jsPDF 4.2.1 rather than 2.5.1 \"for fidelity\".** The advisories in 2.5.1 (including arbitrary file inclusion) outweigh byte-level compatibility; the layout was ported coordinate-for-coordinate and verified to produce an identical page layout.\n* **One `<form>` element around the body with `noValidate`.** React/HTML semantics; the original's divs were not a form. Consequence: pressing Enter in a text field now submits the form (and may show a validation alert), which the original did not do. There are no native validation attributes, so no browser bubble can appear instead of the app's alerts.\n* **`willReadFrequently: true` on the 2D context.** Silences Chromium's repeated-readback warning without changing pixels.\n* **Accessibility additions that do not alter behaviour:** signature-field labels are now associated (`htmlFor`), the canvas has `aria-label`, the success box is `role=\"status\"`.\n* **nginx unprivileged image.** Serves the static bundle as a non-root user; rejected: running Vite preview in production (not a production server) and a root nginx image.\n* **No CI added.** The original had none; adding a pipeline would be new scope. The README documents the build, test and container commands.\n\n## Behaviour verification and results\n\nBaseline was recorded with the original `index.html` served by a static server, driven by `scenarios/consent.cjs` (Playwright/Chromium, headed by mouse input, including a real download). Four scenarios record: rendered page structure and text (`render`), the three validation alerts in order (`validation`), canvas blank → drawn → cleared → drawn (`signature`), and a complete submission with the download name and PDF facts (`submit`). Baseline was stable across repeated runs.\n\nAfter migration, the same four scenarios produce **identical output** against both `vite preview` and the built container (`docker build` + `docker run`, port 8080). Specifically unchanged: title, header, subject, all seven letter paragraphs, field ids/placeholders/classes, signature labels and input types, toolbar/clear/submit/footer wording, logo natural size (200×200), canvas 1200×120, date pre-filled to today; the three alert messages; the blank/draw/clear/draw canvas states; download filename `Techverito_AwayDay_Consent_Jane_Doe.pdf`; PDF magic and single page; presence of subject, name, employee id, address, signature employee id, `27 Feb 2026`, signature label, confidentiality footer, reference id matching the success box; success text and disabled button.\n\nAdditional checks run on the migrated app (and, where comparable, on the original):\n\n* **Tests:** 14 Vitest tests pass (validation order and messages, PDF content and fallbacks, filename, component submit flow, default date), JUnit XML at `reports/junit.xml`.\n* **PDF geometry:** the original and migrated PDFs from identical input were parsed at the content-stream level. Both contain 25 text runs with identical font, size, colour and coordinates; the only difference is the reference-id string and its width (which follows from a different timestamp).\n* **Page layout:** bounding boxes of every `.letter-para`, the header title, footer spans, submit button and canvas are identical between original and React build (page height 1217.3 px in both). Full-page screenshots differ in 1,472 of 1,660,160 pixels (0.09 %, RMSE 0.1 %), i.e. glyph antialiasing only, no layout shift.\n* **Touch signing:** a CDP touch drag draws on the canvas and does not scroll the page, identically in the original and the migrated app.\n* **Container:** `HTTP 200`, CSP/`X-Content-Type-Options`/`Referrer-Policy` headers present, no console errors or CSP violations, all four fonts loaded from the image.\n\n## Intentional differences\n\n* Enter in a text field submits the form (see the `<form>` decision above).\n* The page no longer requests `fonts.googleapis.com` or `cdnjs.cloudflare.com`; nothing else about the rendered output changed.\n* `index.html` no longer contains the application; it is the Vite entry document (title preserved).\n\n## Not compared, not exercised, risks\n\n* No HTTP API, database, authentication or configuration profiles exist, so none were exercised.\n* The original's dependency on the two CDNs is a failure path that the baseline recorded only in the working state; the migrated app cannot fail that way because the assets ship with it. The old page's behaviour when `cdnjs` is unreachable (signature drawing works, submission throws) was not recorded.\n* Keyboard-only signing is impossible in both versions (canvas is pointer/touch only); the migration did not change that.\n* The reference ID is timestamp-based (`TV` + base36 ms); collisions are theoretically possible, exactly as before.\n* The date field defaults to the current UTC date (same as the original `valueAsDate`), so travellers west of UTC late in the day see \"tomorrow\"; unchanged from the original.\n* PDF generation runs in the browser; no PDF/A conformance, no server-side copy, and the document uses jsPDF's built-in Helvetica rather than the page fonts — as in the original.\n* `npm ci` installs dev dependencies (build tools) in the image build stage only; the runtime image contains just nginx and static files.\n* The bundle is ~630 kB minified (202 kB gzip) mostly due to jsPDF; no code splitting was added because the whole app is one page and the PDF library is needed on submit. Rejected: lazy-loading jsPDF, which would change the click-to-download path.\n\n## Verifying by hand\n\n```bash\n# tests and production build\nnpm ci\nnpm test            # 14 tests, JUnit XML in reports/junit.xml\nnpm run build\n\n# preview the built app\nnpm run preview     # http://localhost:4173\n\n# container\ndocker build -t away-day-consent-form .\ndocker run --rm -p 8080:8080 away-day-consent-form\n# open http://localhost:8080\n\n# end-to-end scenario against either origin\nAPP_URL=http://localhost:8080 node scenarios/consent.cjs render\nAPP_URL=http://localhost:8080 node scenarios/consent.cjs validation\nAPP_URL=http://localhost:8080 node scenarios/consent.cjs signature\nAPP_URL=http://localhost:8080 node scenarios/consent.cjs submit\n\n# the original, for comparison\ncd /source && python3 -m http.server 4399\n# open http://localhost:4399\n```\n\nFill the letter, draw a signature, submit: the PDF downloads as `Techverito_AwayDay_Consent_<name>.pdf` and the page shows the reference ID.",
+  "changedFiles": {
+    "added": [
+      ".dockerignore",
+      ".gitignore",
+      "Dockerfile",
+      "nginx.conf",
+      "package-lock.json",
+      "package.json",
+      "scenarios/consent.cjs",
+      "src/App.test.tsx",
+      "src/App.tsx",
+      "src/assets/techverito-logo.jpg",
+      "src/components/Footer.tsx",
+      "src/components/Header.tsx",
+      "src/components/Letter.tsx",
+      "src/components/SignatureFields.tsx",
+      "src/components/SignaturePad.tsx",
+      "src/components/SuccessMessage.tsx",
+      "src/consent.css",
+      "src/consentText.ts",
+      "src/hooks/useSignaturePad.ts",
+      "src/lib/date.ts",
+      "src/lib/form.ts",
+      "src/lib/pdf.test.ts",
+      "src/lib/pdf.ts",
+      "src/lib/reference.ts",
+      "src/lib/validation.test.ts",
+      "src/lib/validation.ts",
+      "src/main.tsx",
+      "src/setupTests.ts",
+      "src/vite-env.d.ts",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "modified": [
+      "README.md",
+      "index.html"
+    ],
+    "deleted": []
+  },
+  "idioms": null,
+  "artifacts": {
+    "plan": "/data/home/.modx/artifacts/r2c78a3/plan-b5fd16441140.md",
+    "baseline": "/data/home/.modx/artifacts/r2c78a3/baseline-9fc46e6c40ee.json",
+    "comparison": "/data/home/.modx/artifacts/r2c78a3/comparison-782324ebc29c.json",
+    "patch": "/data/home/.modx/artifacts/r2c78a3/result-patch-da919df3668a.diff"
+  },
+  "facts": {
+    "startedAt": "2026-12-07T20:02:09.229Z",
+    "finishedAt": null,
+    "status": "NEEDS_REVIEW",
+    "totalMs": 1218429,
+    "waitingMs": 0,
+    "modelMs": 499257,
+    "recipe": {
+      "ms": 77687,
+      "count": 12,
+      "by": [
+        {
+          "name": "Baseline try",
+          "count": 4,
+          "ms": 64508
+        },
+        {
+          "name": "Check",
+          "count": 3,
+          "ms": 6338
+        },
+        {
+          "name": "Result try",
+          "count": 3,
+          "ms": 6326
+        },
+        {
+          "name": "Baseline run",
+          "count": 2,
+          "ms": 515
+        }
+      ]
+    },
+    "environments": {
+      "ms": 608478,
+      "count": 41,
+      "by": [
+        {
+          "name": "other",
+          "count": 13,
+          "ms": 369574
+        },
+        {
+          "name": "build",
+          "count": 11,
+          "ms": 136046
+        },
+        {
+          "name": "explore",
+          "count": 15,
+          "ms": 83551
+        },
+        {
+          "name": "image build",
+          "count": 1,
+          "ms": 16408
+        },
+        {
+          "name": "network",
+          "count": 1,
+          "ms": 2899
+        }
+      ]
+    },
+    "shell": {
+      "ms": 119735,
+      "count": 34,
+      "by": [
+        {
+          "name": "explore",
+          "count": 13,
+          "ms": 66099
+        },
+        {
+          "name": "other",
+          "count": 12,
+          "ms": 27372
+        },
+        {
+          "name": "network",
+          "count": 5,
+          "ms": 26133
+        },
+        {
+          "name": "build",
+          "count": 4,
+          "ms": 131
+        }
+      ]
+    },
+    "usage": {
+      "turns": 101,
+      "input": 6220911,
+      "output": 52930,
+      "cost": 0
+    },
+    "steps": [
+      {
+        "step": "Understanding and baseline",
+        "ms": 710287,
+        "turns": 42,
+        "input": 1486659,
+        "output": 20320,
+        "cost": 0
+      },
+      {
+        "step": "Plan review",
+        "ms": 1,
+        "turns": 0,
+        "input": 0,
+        "output": 0,
+        "cost": 0
+      },
+      {
+        "step": "Migration",
+        "ms": 415396,
+        "turns": 56,
+        "input": 4415765,
+        "output": 31934,
+        "cost": 0
+      },
+      {
+        "step": "Check 1",
+        "ms": 13819,
+        "turns": 0,
+        "input": 0,
+        "output": 0,
+        "cost": 0
+      },
+      {
+        "step": "Finishing",
+        "ms": 78926,
+        "turns": 3,
+        "input": 318487,
+        "output": 676,
+        "cost": 0
+      }
+    ],
+    "milestones": [
+      {
+        "offsetMs": 0,
+        "kind": "run.started",
+        "title": "Run started in auto mode: \"Migrate this html codebase to React.\" on /shared/octiq/.modx-uploads/u75015de17bc8/source"
+      },
+      {
+        "offsetMs": 710285,
+        "kind": "baseline.locked",
+        "title": "Baseline recorded from the original code: Built; app ready; 4 scenarios recorded"
+      },
+      {
+        "offsetMs": 710287,
+        "kind": "plan.submitted",
+        "title": "The agent submitted its plan"
+      },
+      {
+        "offsetMs": 710288,
+        "kind": "plan.approved",
+        "title": "Auto mode approved the plan as submitted"
+      },
+      {
+        "offsetMs": 1139503,
+        "kind": "check.passed",
+        "title": "No regressions, but needs your review: [Security] Image scan (Trivy) did not run: trivy exited with 1: 2026-12-07T20:21:08Z\tFATAL\tFatal error\timage scan error: scan error: unable to initialize a scanner: unable to initialize the archive scanner: 2 errors occurred: | * unable to open /scan/image.tar as a Docker image: unable to open the file: open /scan/image.tar: no such file or directory | * unable to open /scan/image.tar as an OCI Image: stat /scan/image.tar/index.json: no such file or directory. The policy asks for it, so this run cannot be verified."
+      }
+    ],
+    "toolCalls": [
+      {
+        "name": "env_exec",
+        "count": 40
+      },
+      {
+        "name": "write",
+        "count": 36
+      },
+      {
+        "name": "bash",
+        "count": 34
+      },
+      {
+        "name": "read",
+        "count": 13
+      },
+      {
+        "name": "baseline_try",
+        "count": 4
+      },
+      {
+        "name": "edit",
+        "count": 4
+      },
+      {
+        "name": "submit_plan",
+        "count": 1
+      },
+      {
+        "name": "image_build",
+        "count": 1
+      },
+      {
+        "name": "env_start",
+        "count": 1
+      },
+      {
+        "name": "result_try",
+        "count": 1
+      },
+      {
+        "name": "submit_result",
+        "count": 1
+      }
+    ],
+    "shellVerbs": [
+      {
+        "verb": "curl",
+        "count": 5
+      },
+      {
+        "verb": "for",
+        "count": 4
+      },
+      {
+        "verb": "node",
+        "count": 3
+      },
+      {
+        "verb": "sleep",
+        "count": 3
+      },
+      {
+        "verb": "ls",
+        "count": 2
+      },
+      {
+        "verb": "grep",
+        "count": 2
+      },
+      {
+        "verb": "sed",
+        "count": 2
+      },
+      {
+        "verb": "rm",
+        "count": 2
+      },
+      {
+        "verb": "find",
+        "count": 1
+      },
+      {
+        "verb": "cat",
+        "count": 1
+      },
+      {
+        "verb": "wc",
+        "count": 1
+      },
+      {
+        "verb": "git",
+        "count": 1
+      },
+      {
+        "verb": "echo",
+        "count": 1
+      },
+      {
+        "verb": "python3",
+        "count": 1
+      },
+      {
+        "verb": "mkdir",
+        "count": 1
+      },
+      {
+        "verb": "cp",
+        "count": 1
+      },
+      {
+        "verb": "identify",
+        "count": 1
+      },
+      {
+        "verb": "convert",
+        "count": 1
+      },
+      {
+        "verb": "printf",
+        "count": 1
+      }
+    ],
+    "envVerbs": [
+      {
+        "verb": "mkdir",
+        "count": 1,
+        "ms": 300281
+      },
+      {
+        "verb": "cat",
+        "count": 12,
+        "ms": 79968
+      },
+      {
+        "verb": "node",
+        "count": 2,
+        "ms": 70772
+      },
+      {
+        "verb": "npm",
+        "count": 7,
+        "ms": 65147
+      },
+      {
+        "verb": "rm",
+        "count": 4,
+        "ms": 48384
+      },
+      {
+        "verb": "(node",
+        "count": 2,
+        "ms": 6763
+      },
+      {
+        "verb": "kill",
+        "count": 1,
+        "ms": 4378
+      },
+      {
+        "verb": "|",
+        "count": 1,
+        "ms": 4146
+      },
+      {
+        "verb": "for",
+        "count": 1,
+        "ms": 3495
+      },
+      {
+        "verb": "(npx",
+        "count": 1,
+        "ms": 3253
+      },
+      {
+        "verb": "curl",
+        "count": 1,
+        "ms": 2899
+      },
+      {
+        "verb": "start",
+        "count": 1,
+        "ms": 2255
+      },
+      {
+        "verb": "python3",
+        "count": 2,
+        "ms": 127
+      },
+      {
+        "verb": "echo",
+        "count": 1,
+        "ms": 58
+      },
+      {
+        "verb": "pkill",
+        "count": 1,
+        "ms": 56
+      },
+      {
+        "verb": "ls",
+        "count": 1,
+        "ms": 48
+      },
+      {
+        "verb": "grep",
+        "count": 1,
+        "ms": 40
+      }
+    ],
+    "toolFailures": [
+      {
+        "name": "env_exec",
+        "count": 6
+      },
+      {
+        "name": "bash",
+        "count": 2
+      },
+      {
+        "name": "baseline_try",
+        "count": 2
+      }
+    ],
+    "questions": [],
+    "nudges": 0,
+    "cutoffs": 0,
+    "retries": 0,
+    "compactions": 0,
+    "agentErrors": 0,
+    "refusedSubmissions": 0,
+    "checks": [
+      {
+        "passed": true,
+        "title": "No regressions, but needs your review: [Security] Image scan (Trivy) did not run: trivy exited with 1: 2026-12-07T20:21:08Z\tFATAL\tFatal error\timage scan error: scan error: unable to initialize a scanner: unable to initialize the archive scanner: 2 errors occurred: | * unable to open /scan/image.tar as a Docker image: unable to open the file: open /scan/image.tar: no such file or directory | * unable to open /scan/image.tar as an OCI Image: stat /scan/image.tar/index.json: no such file or directory. The policy asks for it, so this run cannot be verified."
+      }
+    ],
+    "stalled": false,
+    "budgetExceeded": false
+  }
+}
